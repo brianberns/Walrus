@@ -26,6 +26,10 @@ module internal Csv =
         | String
         | TimeOnly
 
+    /// Culture used to parse values, so results don't depend on
+    /// the current machine's locale.
+    let private culture = CultureInfo.InvariantCulture
+
     /// Parser for each supported data type.
     let private parserMap =
 
@@ -36,24 +40,32 @@ module internal Csv =
                 let parsed, value = Boolean.TryParse(str)
                 if parsed then Some value else None
 
-        let dateOnlyParser str =
-            let parsed, value = DateOnly.TryParse(str : string)
+        let dateOnlyParser (str : string) =
+            let parsed, value =
+                DateOnly.TryParse(str, culture, DateTimeStyles.None)
             if parsed then Some value else None
 
-        let dateTimeParser str =
-            let parsed, value = DateTime.TryParse(str : string)
+        let dateTimeParser (str : string) =
+            let parsed, value =
+                DateTime.TryParse(str, culture, DateTimeStyles.None)
             if parsed then Some value else None
 
-        let floatParser str =
-            let parsed, value = Double.TryParse(str : string)
+        let floatParser (str : string) =
+            let parsed, value =
+                Double.TryParse(
+                    str,
+                    NumberStyles.Float ||| NumberStyles.AllowThousands,
+                    culture)
             if parsed then Some value else None
 
-        let integerParser str =
-            let parsed, value = Int32.TryParse(str : string)
+        let integerParser (str : string) =
+            let parsed, value =
+                Int32.TryParse(str, NumberStyles.Integer, culture)
             if parsed then Some value else None
 
-        let timeOnlyParser str =
-            let parsed, value = TimeOnly.TryParse(str : string)
+        let timeOnlyParser (str : string) =
+            let parsed, value =
+                TimeOnly.TryParse(str, culture, DateTimeStyles.None)
             if parsed then Some value else None
 
         Map [

@@ -29,9 +29,13 @@ module Operators =
         if isNull value then None
         else unbox<'t> value |> Some
 
-module Convert =
+module internal Convert =
+
+    open System
+    open System.Globalization
 
     /// Converts the given value to a double safely.
     let toDoubleSafe (value : obj) =
         if isNull value then nan   // Convert.ToDouble would convert to 0
-        else System.Convert.ToDouble(value)
+        else
+            Convert.ToDouble(value, CultureInfo.InvariantCulture)
