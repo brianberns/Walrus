@@ -20,7 +20,7 @@ type Table =
     member table.ColumnCount =
         table.ColumnNames_.Length
 
-        /// Names of this table's columns, in order.
+    /// Names of this table's columns, in order.
     member table.ColumnNames =
         table.ColumnNames_
 
