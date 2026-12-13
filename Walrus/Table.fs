@@ -387,7 +387,7 @@ module Table =
     /// Groups the given table by the given columns, answering a subtable
     /// for each group.
     let groupBy1<'t> colName table =
-        groupBy colName table
+        groupBy [colName] table
             |> Seq.map (fun (values, subtable) ->
                 let key =
                     match values with
