@@ -75,7 +75,7 @@ module Table =
         seq {
             let nRows =
                 columns
-                    |> Seq.map (fun col -> col.Values.Length)
+                    |> Seq.map _.Values.Length
                     |> Seq.distinct
                     |> Seq.exactlyOne
             for iRow = 0 to nRows - 1 do
