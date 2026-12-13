@@ -28,3 +28,10 @@ module Operators =
     let tryUnboxStrict<'t> value =
         if isNull value then None
         else unbox<'t> value |> Some
+
+module Convert =
+
+    /// Converts the given value to a double safely.
+    let toDoubleSafe (value : obj) =
+        if isNull value then nan   // Convert.ToDouble would convert to 0
+        else System.Convert.ToDouble(value)

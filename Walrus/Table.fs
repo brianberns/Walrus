@@ -543,7 +543,7 @@ type Table with
     /// Gets a numeric column from the given table.
     static member (?)(table : Table, columnName) =
         Table.getColumn<obj> columnName table
-            |> Column.map Convert.ToDouble
+            |> Column.map Convert.toDoubleSafe
 
     /// Creates a table containing a slice of columns.
     member private table.GetSlice(colIdxs) =
