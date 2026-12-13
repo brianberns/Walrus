@@ -99,8 +99,7 @@ module Table =
     /// Creates a table from the given records.
     let ofRecords (records : seq<'t>) =
         let properties = typeof<'t>.GetProperties()
-        let columnNames =
-            properties |> Seq.map (fun prop -> prop.Name)
+        let columnNames = properties |> Seq.map _.Name
         seq {
             for rcd in records do
                 seq {
