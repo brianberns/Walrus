@@ -110,19 +110,23 @@ module internal Csv =
             |> Array.map (fun (colType, str) ->
                 parserMap[colType] str)
 
+    /// CSV reader options.
+    let private options =
+        CsvReaderOptions(
+            Separator = Nullable ',',
+            FormatProvider = CultureInfo.InvariantCulture)
+
     /// Loads the given CSV.
     let private loadReader (reader : TextReader) =
 
         let headers, lines =
-            use reader = new CsvReader(reader, CultureInfo.InvariantCulture)
-            let flag = reader.Read() in assert(flag)
-            let flag = reader.ReadHeader() in assert(flag)
+            use csv = CsvReader.Create(reader, options, true)
             let lines =
                 [|
-                    while reader.Read() do
-                        reader.Parser.Record
+                    while csv.Read() do
+                        Array.init csv.FieldCount csv.GetString
                 |]
-            reader.HeaderRecord, lines
+            Seq.toArray csv.Headers, lines
 
         let colTypes = inferTypes headers.Length lines
         let rows =
