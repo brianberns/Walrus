@@ -69,7 +69,7 @@ module Table =
             |> Seq.map InternalRow.create
             |> create columnNames
 
-    /// Creates a table from the given columns.
+    /// Creates a table from the given name-column pairs.
     let ofColumns columnPairs =
         let columnNames, columns = Seq.unzip columnPairs
         seq {
